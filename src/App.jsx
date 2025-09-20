@@ -3,7 +3,7 @@ import logo from './assets/logo.png'
 
 const tabs = [
   { id: 'home', label: 'Home' },
-  { id: 'ai-marketing', label: 'AI Marketing' },
+  { id: 'product-catalogue', label: 'Product catalogue' },
   { id: 'insights', label: 'Insights' },
   { id: 'community', label: 'Community' },
   { id: 'catalogue', label: 'Catalogue' },
@@ -282,7 +282,7 @@ function App() {
       {activeTab === 'ai-marketing' && (
         <div className="tab-content active">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <h1 className="text-3xl font-bold mb-8 text-gray-800">AI Marketing Studio</h1>
+            <h1 className="text-3xl font-bold mb-8 text-gray-800">Product Catalouge</h1>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="bg-white rounded-lg shadow-lg p-6">
@@ -372,7 +372,7 @@ function App() {
               <div className="bg-white rounded-lg shadow-lg p-6">
                 <h2 className="text-xl font-semibold mb-4 flex items-center">
                   <span className="text-2xl mr-2">🧵</span>
-                  Generate Product Description (Gemini)
+                  Generate Product Description 
                 </h2>
                 <div className="space-y-3">
                   {['name','materials','technique','artisanStory','audience','tone'].map((field) => (
