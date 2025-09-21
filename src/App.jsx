@@ -3,7 +3,7 @@ import logo from './assets/logo.png'
 
 const tabs = [
   { id: 'home', label: 'Home' },
-  { id: 'product-catalogue', label: 'Product catalogue' },
+  { id: 'product', label: 'Product' },
   { id: 'insights', label: 'Insights' },
   { id: 'community', label: 'Community' },
   { id: 'catalogue', label: 'Catalogue' },
@@ -11,6 +11,8 @@ const tabs = [
 ]
 
 function App() {
+  const apiBase = (import.meta.env?.VITE_API_BASE_URL || '').replace(/\/$/, '')
+  const apiUrl = (path) => `${apiBase}${path.startsWith('/') ? path : `/${path}`}`
   const [activeTab, setActiveTab] = useState('home')
   const [craftDescription, setCraftDescription] = useState('')
   const [artisanBackground, setArtisanBackground] = useState('')
@@ -279,7 +281,7 @@ function App() {
         </div>
       )}
 
-      {activeTab === 'ai-marketing' && (
+      {activeTab === 'product' && (
         <div className="tab-content active">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <h1 className="text-3xl font-bold mb-8 text-gray-800">Product Catalouge</h1>
@@ -396,7 +398,7 @@ function App() {
                       }
                       try {
                         setGenLoading(true)
-                        const res = await fetch('/api/generate-description', {
+                        const res = await fetch(apiUrl('/api/generate-description'), {
                           method: 'POST',
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify(genForm),
@@ -839,7 +841,7 @@ function App() {
                           setRecsError('')
                           setRecsLoading(true)
                           setRecsData(null)
-                          const res = await fetch('/api/get-recommendations', {
+                          const res = await fetch(apiUrl('/api/get-recommendations'), {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
@@ -861,7 +863,7 @@ function App() {
                       {recsLoading ? 'Fetching…' : 'Get Recommendations'}
                     </button>
                     {recsError && <span className="text-sm text-red-600">{recsError}</span>}
-                  </div>
+                </div>
                 </div>
 
                 {!recsData && !recsLoading && (
@@ -887,12 +889,12 @@ function App() {
                               <div className="flex items-center justify-between mb-2">
                                 <p className="font-semibold text-gray-800 text-sm">{r.recommendation}</p>
                                 <span className={`text-xs px-2 py-1 rounded ${r.priority === 'High' ? 'bg-red-100 text-red-700' : r.priority === 'Medium' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{r.priority}</span>
-                              </div>
-                              <p className="text-xs text-gray-600">{r.reason}</p>
-                            </div>
-                          ))}
-                        </div>
                       </div>
+                              <p className="text-xs text-gray-600">{r.reason}</p>
+                    </div>
+                          ))}
+                      </div>
+                    </div>
                     ))}
                   </div>
                 )}
